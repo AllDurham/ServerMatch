@@ -1,0 +1,81 @@
+# ============================================================
+# ServerMatch - Velocity 端默认配置
+# ============================================================
+
+settings:
+  ping-interval: 3
+  ping-timeout: 2000
+  offline-threshold: 2
+  sync-interval: 2
+  stale-threshold-ms: 10000
+  debug: false
+
+lobby-servers:
+  - lobby1
+
+groups:
+  example-group:
+    display-name: "示例分组"
+    match-strategy: MOST_PLAYERS
+    servers:
+      - id: example-server-1
+        display-name: "示例房间 1"
+      - id: example-server-2
+        display-name: "示例房间 2"
+
+status-rules:
+  - status: WAITING
+    match-mode: CONTAINS
+    pattern: "WAITING"
+    ignore-case: true
+
+  - status: STARTING
+    match-mode: CONTAINS
+    pattern: "STARTING"
+    ignore-case: true
+
+  - status: RUNNING
+    match-mode: CONTAINS
+    pattern: "RUNNING"
+    ignore-case: true
+
+  - status: ENDING
+    match-mode: CONTAINS
+    pattern: "ENDING"
+    ignore-case: true
+
+  - status: FULL
+    match-mode: CONTAINS
+    pattern: "FULL"
+    ignore-case: true
+
+  - status: RESTARTING
+    match-mode: CONTAINS
+    pattern: "RESTARTING"
+    ignore-case: true
+
+status-meta:
+  WAITING:
+    display-name: "等待中"
+    joinable: true
+  STARTING:
+    display-name: "即将开始"
+    joinable: true
+  RUNNING:
+    display-name: "游戏中"
+    joinable: false
+  ENDING:
+    display-name: "结算中"
+    joinable: false
+  FULL:
+    display-name: "已满"
+    joinable: false
+  RESTARTING:
+    display-name: "重启中"
+    joinable: false
+  OFFLINE:
+    display-name: "离线"
+    joinable: false
+  UNKNOWN:
+    display-name: "未知"
+    joinable: false

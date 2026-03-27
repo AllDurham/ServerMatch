@@ -1,0 +1,99 @@
+# ============================================================
+# ServerMatch - Paper 大厅端默认配置
+# 本插件仅安装在大厅/枢纽服务器
+# ============================================================
+
+settings:
+  debug: false
+
+messages:
+  prefix: "&8[&b房间匹配&8] "
+  matching: "&e正在为你匹配最佳房间..."
+  match-success: "&a已找到房间，正在传送至 &f%server%&a..."
+  match-no-room: "&c当前没有可加入的房间，请稍后再试！"
+  match-failed: "&c匹配失败: %reason%"
+  join-success: "&a正在传送至 &f%server%&a..."
+  join-failed: "&c无法加入: %reason%"
+  join-not-joinable: "&c该房间当前不可加入（状态: %status%）"
+  group-not-found: "&c未找到服务器组: %group%"
+  cooldown: "&c操作太频繁，请稍后再试！"
+  pending: "&c请等待上一个操作完成！"
+  timeout: "&c请求超时，请稍后重试。"
+  gui-opening: "&7正在加载房间列表..."
+
+result-messages:
+  SUCCESS: "&a传送成功！"
+  NO_ROOM: "&c当前没有可加入的房间"
+  ALREADY_ON_SERVER: "&c你已在该服务器上"
+  ALREADY_IN_PROGRESS: "&c连接正在进行中，请勿重复操作"
+  CONNECTION_CANCELLED: "&c连接被取消"
+  SERVER_DISCONNECTED: "&c目标服务器断开连接"
+  TIMEOUT: "&c连接超时"
+  INTERNAL_ERROR: "&c内部错误，请联系管理员"
+  GROUP_NOT_FOUND: "&c未找到该服务器组"
+  SERVER_NOT_FOUND: "&c未找到该服务器"
+  NOT_JOINABLE: "&c该房间当前不可加入"
+
+cooldown:
+  action-cooldown-ms: 2000
+  gui-cooldown-ms: 1000
+  request-timeout-ms: 5000
+
+gui:
+  title: "&0房间列表 - &1%group_display%"
+  rows: 6
+
+  room-items:
+    joinable:
+      material: LIME_WOOL
+      name: "&a%server_display%"
+      lore:
+        - ""
+        - "&7状态: &a%status_display%"
+        - "&7玩家: &e%online%&7/&e%max_display%"
+        - ""
+        - "&a▶ 左键点击加入"
+
+    not-joinable:
+      material: RED_WOOL
+      name: "&c%server_display%"
+      lore:
+        - ""
+        - "&7状态: &c%status_display%"
+        - "&7玩家: &e%online%&7/&e%max_display%"
+        - ""
+        - "&c✘ 无法加入"
+
+    offline:
+      material: GRAY_WOOL
+      name: "&8%server_display%"
+      lore:
+        - ""
+        - "&7状态: &8离线"
+        - ""
+        - "&8✘ 服务器离线"
+
+    unknown:
+      material: WHITE_WOOL
+      name: "&7%server_display%"
+      lore:
+        - ""
+        - "&7状态: &7未知"
+        - "&7玩家: &e%online%&7/&e%max_display%"
+
+  quick-match-button:
+    enabled: true
+    slot: 49
+    material: COMPASS
+    name: "&6⚡ 快速匹配"
+    lore:
+      - ""
+      - "&7自动加入当前分组"
+      - "&7中最佳可用房间"
+      - ""
+      - "&e点击匹配"
+
+  filler:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "

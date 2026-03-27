@@ -1,0 +1,21 @@
+name: ServerMatch
+version: "1.0.0-SNAPSHOT"
+main: com.servermatch.paper.ServerMatchPaper
+api-version: "1.21"
+description: "ServerMatch 大厅端 - 仅安装在大厅/枢纽服务器"
+authors:
+  - ServerMatch
+softdepend:
+  - PlaceholderAPI
+commands:
+  room:
+    description: "房间匹配与查看命令"
+    usage: "/<command> <list|match|join> <group|server>"
+    permission: servermatch.use
+permissions:
+  servermatch.use:
+    description: "允许使用 /room 命令"
+    default: true
+  servermatch.admin:
+    description: "允许使用管理员功能"
+    default: op
